@@ -60,6 +60,12 @@ installations are migrated automatically from `/etc/Waytech/CloudDrive2` or
 directory to OpenWrt's sysupgrade keep list so it is included when firmware
 settings are preserved.
 
+The service links `/etc/CloudDrive2/updates` to `/tmp/clouddrive2/updates`
+at startup. OTA downloads use temporary storage and are cleared on reboot.
+The default sysupgrade backup preserves the link without including the ZIPs.
+Existing Linux OTA ZIPs are moved to temporary storage on the first start.
+Custom links, mounts and directories containing unrelated files are left in place.
+
 The HTTP/HTTPS ports and cloud mount points are managed in CloudDrive2's own
 web interface. This package runs the native CloudDrive2 binary rather than a
 Docker container. Mounting cloud drives under `/mnt` is recommended and works
